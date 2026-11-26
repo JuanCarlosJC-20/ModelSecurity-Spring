@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.crud.practica.Dto.Request.personRequestDto;
 import com.crud.practica.Dto.Response.personResponseDto;
@@ -29,7 +28,7 @@ public class PersonServicesImpl implements  personServices {
     return new personResponseDto(
             persona.getId(),
             persona.getName(),
-            persona.getLastName(),
+            persona.getLastname(),
             persona.getEmail(),
             persona.getPhonenumber(),
             persona.getCity(),
@@ -39,41 +38,48 @@ public class PersonServicesImpl implements  personServices {
 
    @Override 
    public  personResponseDto obtenerId(Integer id){
-      return Respuesta(buscarPersona(id));
+      person person = personRepository.findById(id)
+      .orElseThrow(() -> new NoSuchElementException("no se encontro la persona con ID"+ id));
+      return  Respuesta(person);
    }
+
+   @Override
+   public personResponseDto crear(personRequestDto requestDto){
+      person objetopersona = new person();
+      objetopersona.setName(requestDto.getName());
+      objetopersona.setLastname(requestDto.getLastName());
+      objetopersona.setCity(requestDto.getCity());
+      objetopersona.setCountry(requestDto.getCountry());
+      objetopersona.setPhonenumber(requestDto.getPhonenumber());
+      objetopersona.setEmail(requestDto.getEmail());
+      
+      person guardar = personRepository.save(objetopersona);
+      return  Respuesta(guardar);
+
+   }
+
+   @Override 
+   public  personResponseDto actulizar(Integer id, personRequestDto requestDto){
+
+         person objetopersona = personRepository.findById(id).
+         orElseThrow(() -> new NoSuchElementException("no se encontro la persona con ese ID" + id)); 
+         objetopersona.setName(requestDto.getName());
+         objetopersona.setLastname(requestDto.getLastName());
+         objetopersona.setCity(requestDto.getCity());
+         objetopersona.setCountry(requestDto.getCountry());
+         objetopersona.setPhonenumber(requestDto.getPhonenumber());
+         objetopersona.setEmail(requestDto.getEmail());
+
+         person actulizar = personRepository.save(objetopersona);
+      return  Respuesta(actulizar);
+      
+   }
+
+   @Override 
+    public  void  eliminar(Integer id){
+       personRepository.deleteById(id);
+
+    }
    
-   @Override
-   public personResponseDto crear(personRequestDto dto) {
-      person persona = new person();
-      copiarDatos(dto, persona);
-      return Respuesta(personRepository.save(persona));
-   }
-
-   @Override
-   @Transactional
-   public personResponseDto actulizar(Integer id, personRequestDto dto) {
-      person persona = buscarPersona(id);
-      copiarDatos(dto, persona);
-      return Respuesta(persona);
-   }
-
-   @Override
-   @Transactional
-   public void eliminar(Integer id) {
-      personRepository.delete(buscarPersona(id));
-   }
-
-   private person buscarPersona(Integer id) {
-      return personRepository.findById(id)
-            .orElseThrow(() -> new NoSuchElementException("No existe una persona con ID " + id));
-   }
-
-   private void copiarDatos(personRequestDto dto, person persona) {
-      persona.setName(dto.getName());
-      persona.setLastName(dto.getLastName());
-      persona.setEmail(dto.getEmail());
-      persona.setPhonenumber(dto.getPhonenumber());
-      persona.setCity(dto.getCity());
-      persona.setCountry(dto.getCountry());
-   }
+  
 }

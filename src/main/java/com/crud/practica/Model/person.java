@@ -20,7 +20,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table (name = "person")
-public class person {
+public class person extends entityBase {
     //Definimos el tipo de dato id que va ser auto incremental 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,7 +34,7 @@ public class person {
 
     @Column(name = "lastname",length = 30,nullable = false)
     @NotBlank 
-    private String LastName;
+    private String Lastname;
 
     @Column (name = "email",length = 30,nullable = false)
     @NotBlank 
@@ -52,17 +52,6 @@ public class person {
     @NotBlank 
     private String country;
 
-    @Column (name = "status")
-    private Boolean status;
-
-    @Column (name = "createat")
-    private Instant createat;
-
-    @Column (name = "updateat")
-    private Instant updateat;
-
-    @Column (name = "deletedat")
-    private Instant deletedat;
 
 
 
