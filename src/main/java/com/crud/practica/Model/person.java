@@ -36,7 +36,7 @@ public class person extends entityBase {
     @NotBlank 
     private String Lastname;
 
-    @Column (name = "email",length = 30,nullable = false)
+    @Column (name = "email",length = 30,nullable = false, unique = true)
     @NotBlank 
     private String email;
 
