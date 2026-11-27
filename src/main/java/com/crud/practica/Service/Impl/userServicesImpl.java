@@ -2,6 +2,7 @@ package com.crud.practica.Service.Impl;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -21,11 +22,13 @@ public class userServicesImpl implements usuarioServices {
     private final usuarioRepository uRepository;
 
     @Override 
+    // Consulta todos los registros y los convierte a DTO.
     public List<userResponseDto> obtenerTodo()
     {
        return  uRepository.findAll().stream().map(this::respuesta).toList();
     }
 
+    // Convierte una entidad en su DTO de respuesta.
     private  userResponseDto respuesta(user user)
     {
         return new userResponseDto(
@@ -35,7 +38,8 @@ public class userServicesImpl implements usuarioServices {
     }
 
     @Override 
-    public  userResponseDto obtenerId(Integer id)
+    // Busca por UUID y lanza una excepción si el registro no existe.
+    public  userResponseDto obtenerId(UUID id)
     {
         user user= uRepository.findById(id)
         .orElseThrow(() -> new NoSuchElementException("no se encontro este usaurio"));
@@ -44,6 +48,7 @@ public class userServicesImpl implements usuarioServices {
     }
 
     @Override 
+    // Copia los datos a una entidad nueva, la guarda y devuelve su DTO.
     public  userResponseDto crear(userRequestDto requestDto)
     {
        user objetoUser = new user();
@@ -56,7 +61,8 @@ public class userServicesImpl implements usuarioServices {
     }
 
     @Override
-    public  userResponseDto actulizar(Integer id, userRequestDto uRequestDto)
+    // Busca el registro, cambia sus datos y guarda el resultado.
+    public  userResponseDto actulizar(UUID id, userRequestDto uRequestDto)
     {
         var person = uRepository.findById(id)
         .orElseThrow(()-> new NoSuchElementException("no se encontro este usuario con id :"+id));
@@ -69,7 +75,8 @@ public class userServicesImpl implements usuarioServices {
 
 
     @Override 
-    public  void  eliminar(Integer id)
+    // Pide al repositorio borrar el registro por UUID.
+    public  void  eliminar(UUID id)
     {
         uRepository.deleteById(id);
     }

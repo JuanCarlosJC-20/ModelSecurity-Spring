@@ -13,6 +13,7 @@ import lombok.Setter;
 @Setter 
 @AllArgsConstructor 
 @NoArgsConstructor 
+// Datos que recibe y valida la API para guardar una persona.
 public class personRequestDto {
     // @NotNull        // No puede ser null
     //@NotBlank       // No puede ser null, vacío o solo espacios (String)

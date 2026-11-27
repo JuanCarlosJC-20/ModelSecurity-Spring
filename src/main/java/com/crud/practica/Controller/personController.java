@@ -1,10 +1,7 @@
 package com.crud.practica.Controller;
 
 import java.util.List;
-import java.util.NoSuchElementException;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import java.util.UUID;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,30 +27,35 @@ public class personController {
 
     private final personServices personService;
 
+    // Devuelve la lista de registros.
     @GetMapping("/")
     public  List<personResponseDto> obtener(){
        return personService.obtenerTodo();
     }
 
+    // Lee el UUID de la ruta y devuelve el registro.
     @GetMapping("/{id}")
-    public  personResponseDto obtenrId(@PathVariable Integer id){
+    public  personResponseDto obtenrId(@PathVariable UUID id){
         return   personService.obtenerId(id);
     }
 
+    // Valida el JSON y delega la creación al servicio.
     @PostMapping("/")
     public   personResponseDto crear(@Valid @RequestBody  personRequestDto requestDto)
     {
         return  personService.crear(requestDto);
     }
 
+    // Valida los datos y solicita actualizar el registro identificado por el UUID.
     @PutMapping("/{id}")
-    public  personResponseDto actualizar(@PathVariable Integer id,@Valid  @RequestBody  personRequestDto requestDto)
+    public  personResponseDto actualizar(@PathVariable UUID id,@Valid  @RequestBody  personRequestDto requestDto)
     {
        return  personService.actulizar(id, requestDto);
     }
 
+    // Lee el UUID y solicita el borrado al servicio.
     @DeleteMapping("/{id}")
-    public  void eliminar(@PathVariable Integer id)
+    public  void eliminar(@PathVariable UUID id)
     {
         personService.eliminar(id);
     }

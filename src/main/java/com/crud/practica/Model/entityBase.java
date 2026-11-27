@@ -8,6 +8,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 
+// Comparte el estado y las fechas de auditoría.
 @MappedSuperclass 
 public abstract class entityBase {
 

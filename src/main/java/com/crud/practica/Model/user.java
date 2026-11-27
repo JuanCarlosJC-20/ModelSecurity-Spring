@@ -1,6 +1,5 @@
 package com.crud.practica.Model;
-
-import java.time.Instant;
+import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,12 +20,13 @@ import lombok.Setter;
 @Setter 
 @AllArgsConstructor
 @NoArgsConstructor 
+// Representa una cuenta de usuario.
 public class user extends entityBase {
 
     @Id 
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id_user")
-    private Integer id_user;
+    private UUID id_user;
 
     @Column(name = "userName")
     private  String userName;
@@ -35,6 +35,7 @@ public class user extends entityBase {
     private String password;
 
 
+    // Vincula la cuenta con una persona mediante id_person.
     @OneToOne 
     @JoinColumn (name = "id_person", unique = true)
     private person person;

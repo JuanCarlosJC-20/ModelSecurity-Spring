@@ -2,7 +2,8 @@ package com.crud.practica.Service;
 
 import java.util.List;
 
-public interface GenericServices<RequestDto, ResponseDto, id> {
+// Define las operaciones comunes del CRUD.
+public interface GenericServices<RequestDto, ResponseDto, UUID> {
     /**
      * Obtener todos los registros
      */
@@ -10,7 +11,7 @@ public interface GenericServices<RequestDto, ResponseDto, id> {
      /**
      * Buscar por ID    
      */
-    ResponseDto obtenerId(id id);
+    ResponseDto obtenerId(UUID id);
      /**
      * Crear un nuevo registro
      */
@@ -18,10 +19,10 @@ public interface GenericServices<RequestDto, ResponseDto, id> {
     /**
      * Actualizar un registro existente
      */
-    ResponseDto actulizar(id id, RequestDto dto);
+    ResponseDto actulizar(UUID id, RequestDto dto);
      /**
      * Eliminar un registro
      */
-    void eliminar(id id);
+    void eliminar(UUID id);
 
 }

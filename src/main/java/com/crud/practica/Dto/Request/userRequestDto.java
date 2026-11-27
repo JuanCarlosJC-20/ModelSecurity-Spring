@@ -12,6 +12,7 @@ import lombok.Setter;
 @Setter 
 @AllArgsConstructor 
 @NoArgsConstructor 
+// Datos que recibe y valida la API para guardar un usuario.
 public class userRequestDto {
 
     @NotBlank(message = "porfavor llenar este campo, sin espacios.") 

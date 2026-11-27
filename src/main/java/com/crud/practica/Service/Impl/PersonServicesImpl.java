@@ -2,6 +2,7 @@ package com.crud.practica.Service.Impl;
 
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -20,10 +21,12 @@ public class PersonServicesImpl implements  personServices {
    private final personRepository personRepository;
 
    @Override 
+   // Consulta todos los registros y los convierte a DTO.
    public  List<personResponseDto> obtenerTodo(){
       return  personRepository.findAll().stream().map(this::Respuesta).toList();
    }
 
+   // Convierte una entidad en su DTO de respuesta.
    private personResponseDto Respuesta(person persona) {
     return new personResponseDto(
             persona.getId(),
@@ -37,13 +40,15 @@ public class PersonServicesImpl implements  personServices {
    }
 
    @Override 
-   public  personResponseDto obtenerId(Integer id){
+   // Busca por UUID y lanza una excepción si el registro no existe.
+   public  personResponseDto obtenerId(UUID id){
       person person = personRepository.findById(id)
       .orElseThrow(() -> new NoSuchElementException("no se encontro la persona con ID"+ id));
       return  Respuesta(person);
    }
 
    @Override
+   // Copia los datos a una entidad nueva, la guarda y devuelve su DTO.
    public personResponseDto crear(personRequestDto requestDto){
       person objetopersona = new person();
       objetopersona.setName(requestDto.getName());
@@ -59,7 +64,8 @@ public class PersonServicesImpl implements  personServices {
    }
 
    @Override 
-   public  personResponseDto actulizar(Integer id, personRequestDto requestDto){
+   // Busca el registro, cambia sus datos y guarda el resultado.
+   public  personResponseDto actulizar(UUID id, personRequestDto requestDto){
 
          person objetopersona = personRepository.findById(id).
          orElseThrow(() -> new NoSuchElementException("no se encontro la persona con ese ID" + id)); 
@@ -76,7 +82,8 @@ public class PersonServicesImpl implements  personServices {
    }
 
    @Override 
-    public  void  eliminar(Integer id){
+    // Pide al repositorio borrar el registro por UUID.
+    public  void  eliminar(UUID id){
        personRepository.deleteById(id);
 
     }

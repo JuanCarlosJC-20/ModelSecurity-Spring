@@ -1,6 +1,7 @@
 package com.crud.practica.Model;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,12 +21,13 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 @Table (name = "person")
+
 public class person extends entityBase {
-    //Definimos el tipo de dato id que va ser auto incremental 
+    // JPA genera el UUID al guardar una persona nueva.
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id_person")
-    private  Integer id;
+    private  UUID id;
 
     //creamos las columnas de datos de la personas
     @Column(name = "name", length = 30, nullable = false)

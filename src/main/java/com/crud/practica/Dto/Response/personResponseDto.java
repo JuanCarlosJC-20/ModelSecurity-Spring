@@ -1,5 +1,7 @@
 package com.crud.practica.Dto.Response;
 
+import java.util.UUID;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
@@ -14,10 +16,11 @@ import lombok.Setter;
 @NoArgsConstructor 
 @Getter 
 @Setter 
+// Datos de persona que devuelve la API.
 public class personResponseDto {
     
     
-   private  Integer id;
+   private  UUID id;
 
     private  String name;
 

@@ -1,5 +1,7 @@
 package com.crud.practica.Dto.Response;
 
+import java.util.UUID;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,8 +11,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
+// Datos de usuario que devuelve la API.
 public class userResponseDto {
 
-    private Integer id;
+    private UUID id;
     private String userName;
 }
