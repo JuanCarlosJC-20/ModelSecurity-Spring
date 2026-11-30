@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.crud.practica.Dto.Request.userRequestDto;
@@ -20,6 +21,7 @@ import lombok.AllArgsConstructor;
 public class userServicesImpl implements usuarioServices {
 
     private final usuarioRepository uRepository;
+    private  final PasswordEncoder passwordEncoder;
 
     @Override 
     // Consulta todos los registros y los convierte a DTO.
@@ -52,8 +54,10 @@ public class userServicesImpl implements usuarioServices {
     public  userResponseDto crear(userRequestDto requestDto)
     {
        user objetoUser = new user();
+       
        objetoUser.setUserName(requestDto.getUserName());
-       objetoUser.setPassword(requestDto.getPassword());
+       String hash = passwordEncoder.encode(requestDto.getPassword());
+       objetoUser.setPassword(hash);
 
        var guardar = uRepository.save(objetoUser);
        return  respuesta(guardar);
@@ -67,7 +71,8 @@ public class userServicesImpl implements usuarioServices {
         var person = uRepository.findById(id)
         .orElseThrow(()-> new NoSuchElementException("no se encontro este usuario con id :"+id));
         person.setUserName(uRequestDto.getUserName());
-        person.setPassword(uRequestDto.getPassword());
+        String hash = passwordEncoder.encode(uRequestDto.getPassword());
+        person.setPassword(hash);
 
         var actulizar = uRepository.save(person);
         return respuesta(actulizar);
