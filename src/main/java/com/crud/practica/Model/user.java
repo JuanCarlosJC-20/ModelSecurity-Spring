@@ -40,4 +40,6 @@ public class user extends entityBase {
     @JoinColumn (name = "id_person", unique = true)
     private person person;
 
+   
+
 }
