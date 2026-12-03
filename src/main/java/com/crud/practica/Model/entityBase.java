@@ -12,6 +12,7 @@ import jakarta.persistence.MappedSuperclass;
 @MappedSuperclass 
 public abstract class entityBase {
 
+    
     @Column (name = "status")
     private Boolean status;
 

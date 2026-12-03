@@ -14,7 +14,6 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "userRol")
-
 public class userRol extends  entityBase{
 
     @Id 

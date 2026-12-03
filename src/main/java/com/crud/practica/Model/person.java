@@ -1,6 +1,5 @@
 package com.crud.practica.Model;
 
-import java.time.Instant;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
